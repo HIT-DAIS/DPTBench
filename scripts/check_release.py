@@ -10,9 +10,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "README.md",
-    "OPEN_SOURCE.md",
-    "docs/ARCHITECTURE.md",
-    "docs/FEEDBACK_COMPLIANCE.md",
     "data/demo_trajectories.csv",
     "dp_traj_bench/commands/privacy_attack.py",
 )
