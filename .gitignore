@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.vscode/
+
+build/
+dist/
+.venv/
+
+# Local datasets, model outputs and experiment logs
+data/*
+!data/demo_trajectories.csv
+out/
+outputs/
+results/
+*.log
+*.tar.gz
+*.zip
+
+# Runtime products made by the two source-only vendored backends.
+dp_traj_bench/third_party/**/datasets/
+dp_traj_bench/third_party/PrivTrace/eps*.txt
+dp_traj_bench/third_party/PrivTrace/didi*.txt
+dp_traj_bench/third_party/PrivTrace/generated_tras.txt
+dp_traj_bench/third_party/mtnet/MTNet/data/*/trajs_demo.csv
+dp_traj_bench/third_party/mtnet/MTNet/data/*/tstamps_demo.csv
+dp_traj_bench/third_party/mtnet/MTNet/params/
+dp_traj_bench/third_party/mtnet/MTNet/logs*/
+
+# Runtime work products
+*.dat-eps*-iteration*.dat

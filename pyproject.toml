@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dp-traj-bench"
+version = "0.1.0"
+description = "A unified benchmark for membership and location inference attacks on synthetic trajectories."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+mtnet = ["torch>=2.0"]
+puts = ["torch>=2.0", "scipy>=1.10", "matplotlib>=3.7", "shapely>=2.0", "tqdm>=4.65"]
+
+[project.scripts]
+dp-traj-attack = "dp_traj_bench.commands.privacy_attack:main"
+
+[tool.setuptools]
+packages = [
+  "dp_traj_bench",
+  "dp_traj_bench.commands",
+  "dp_traj_bench.core",
+  "dp_traj_bench.io",
+  "dp_traj_bench.generators",
+  "dp_traj_bench.generators.adatrace",
+  "dp_traj_bench.generators.mtnet",
+  "dp_traj_bench.generators.privtrace",
+  "dp_traj_bench.generators.puts",
+  "dp_traj_bench.generators.sprt",
+  "dp_traj_bench.privacy",
+  "dp_traj_bench.privacy.feature_sets",
+  "dp_traj_bench.privacy.synthetic_attacks",
+  "dp_traj_bench.privacy.synthetic_attacks.attack_models",
+  "dp_traj_bench.third_party",
+  "dp_traj_bench.third_party.Adatrace",
+  "dp_traj_bench.third_party.Adatrace.evaluation",
+  "dp_traj_bench.third_party.Adatrace.geometry",
+  "dp_traj_bench.third_party.Adatrace.models",
+  "dp_traj_bench.third_party.Adatrace.spatial",
+  "dp_traj_bench.third_party.Adatrace.utils",
+  "dp_traj_bench.third_party.PrivTrace",
+  "dp_traj_bench.third_party.PrivTrace.config",
+  "dp_traj_bench.third_party.PrivTrace.data_preparation",
+  "dp_traj_bench.third_party.PrivTrace.discretization",
+  "dp_traj_bench.third_party.PrivTrace.generator",
+  "dp_traj_bench.third_party.PrivTrace.primarkov",
+  "dp_traj_bench.third_party.PrivTrace.tools",
+  "dp_traj_bench.third_party.mtnet",
+  "dp_traj_bench.third_party.mtnet.MTNet",
+  "dp_traj_bench.third_party.mtnet.MTNet.util",
+  "dp_traj_bench.third_party.Puts",
+]
+
+[tool.setuptools.package-data]
+"dp_traj_bench.third_party.mtnet.MTNet" = [
+  "util/*.yaml",
+  "data/demo/edge_adj.txt",
+  "data/demo/edge_property.txt",
+  "data/demo/temporal_32.emb",
+]
+"dp_traj_bench.third_party.Puts" = ["Dataset/Demo/*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["__pycache__/*", "*.pyc", "*.pyo"]
